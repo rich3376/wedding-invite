@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>이창윤 ♥ 한다솔 감사합니다</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="이창윤 ♥ 한다솔 감사합니다">
+<meta property="og:description" content="따뜻한 축복 속에 부부가 되었습니다. 진심으로 감사드립니다.">
+<meta property="og:image" content="https://rich3376.github.io/wedding-invite/og-thanks.png">
+<meta property="og:url" content="https://rich3376.github.io/wedding-invite/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<style>
+  :root{
+    --paper:#f6f5f2;
+    --paper-deep:#efede7;
+    --ink:#26292c;
+    --ink-soft:#565a54;
+    --muted:#a39d8f;
+    --accent:#7c8471;
+    --accent-deep:#5f6851;
+    --line:#d9d6cd;
+    --white:#ffffff;
+    --radius:2px;
+    --serif-kr:'Noto Serif KR', serif;
+    --serif-en:'Cormorant Garamond', serif;
+    --sans:'PretendardVariable','Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper-deep);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  body.no-scroll{overflow:hidden; height:100vh;}
+
+  .frame{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--paper);
+    position:relative;
+    min-height:100vh;
+    box-shadow:0 0 60px rgba(0,0,0,0.08);
+  }
+
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--accent-deep); outline-offset:3px;}
+
+  /* ---------- Envelope overlay ---------- */
+  #envelope{
+    position:fixed; inset:0; z-index:100;
+    max-width:480px; margin:0 auto;
+    background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  #envelope.opened{
+    opacity:0; transform:translateY(-16px);
+    pointer-events:none;
+  }
+  .env-inner{
+    text-align:center;
+    padding:32px;
+  }
+  .env-mark{
+    width:34px; height:34px; margin:0 auto 28px;
+    border:1px solid var(--muted); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .env-mark span{font-family:var(--serif-en); font-size:15px; color:var(--accent-deep); font-style:italic;}
+  .env-names{
+    font-family:var(--serif-kr); font-weight:300;
+    font-size:15px; letter-spacing:0.28em; color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .env-title{
+    font-family:var(--serif-kr); font-weight:300;
+    font-size:26px; line-height:1.6; color:var(--ink);
+    margin-bottom:22px;
+  }
+  .env-date{
+    font-family:var(--serif-en); font-size:16px; letter-spacing:0.08em;
+    color:var(--muted); margin-bottom:44px;
+  }
+  .env-btn-wrap{
+    position:relative; width:136px; height:136px; margin:0 auto;
+  }
+  .env-btn-wrap::before, .env-btn-wrap::after{
+    content:''; position:absolute; inset:0; border-radius:50%;
+    border:1px solid var(--ink); opacity:0;
+    animation: pulseRing 2.6s cubic-bezier(.4,0,.3,1) infinite;
+  }
+  .env-btn-wrap::after{ animation-delay:1.3s; }
+  @keyframes pulseRing{
+    0%{ transform:scale(0.86); opacity:0.5; }
+    100%{ transform:scale(1.38); opacity:0; }
+  }
+  .env-btn{
+    position:relative; z-index:1;
+    width:100%; height:100%; border-radius:50%;
+    border:none; background:var(--ink); color:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+    box-shadow:0 10px 34px rgba(36,39,42,0.28), inset 0 0 0 1px rgba(255,255,255,0.06);
+    transition:transform 0.3s cubic-bezier(.34,1.4,.64,1), box-shadow 0.3s ease;
+  }
+  .env-btn:hover{ transform:scale(1.05); box-shadow:0 12px 40px rgba(36,39,42,0.34); }
+  .env-btn:active{ transform:scale(0.94); }
+  .env-btn .btn-eyebrow{
+    font-family:var(--serif-en); font-style:italic; font-weight:400;
+    font-size:11px; letter-spacing:0.22em; color:var(--accent);
+  }
+  .env-btn .btn-main{
+    font-family:var(--serif-kr); font-weight:300; font-size:14.5px;
+    letter-spacing:0.18em; line-height:1.5; color:var(--paper);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .env-btn-wrap::before, .env-btn-wrap::after{ animation:none; opacity:0; }
+  }
+
+  /* ---------- Sections shared ---------- */
+  section{padding:66px 32px; position:relative;}
+  .eyebrow{
+    font-family:var(--serif-en); font-size:12px; letter-spacing:0.35em;
+    text-transform:uppercase; color:var(--accent-deep); text-align:center;
+    margin-bottom:18px;
+  }
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .divider{
+    width:1px; height:52px; background:var(--line); margin:0 auto;
+  }
+
+  /* ---------- Hero ---------- */
+  #hero{
+    padding-top:100px; text-align:center;
+  }
+  #hero .kr-names{
+    font-family:var(--serif-kr); font-weight:300; font-size:16px;
+    letter-spacing:0.3em; color:var(--ink-soft); margin-bottom:26px;
+  }
+  #hero .headline{
+    font-family:var(--serif-kr); font-weight:300; font-size:34px;
+    line-height:1.55; color:var(--ink); margin-bottom:30px;
+  }
+  #hero .en-names{
+    font-family:var(--serif-en); font-style:italic; font-weight:400;
+    font-size:22px; color:var(--accent-deep); letter-spacing:0.04em;
+    margin-bottom:14px;
+  }
+  #hero .sub-date{
+    font-size:13px; letter-spacing:0.12em; color:var(--muted);
+  }
+  .photo-box{
+    margin:52px auto 0; width:100%; aspect-ratio:4/5; max-width:320px;
+    border:1px solid var(--line); overflow:hidden; cursor:pointer;
+  }
+  .photo-box img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; }
+
+  /* ---------- Invitation message ---------- */
+  #message p{
+    font-family:var(--serif-kr); font-weight:300; font-size:16px;
+    line-height:2.05; color:var(--ink-soft); text-align:center;
+    margin-bottom:6px;
+  }
+  .signature-line{
+    margin-top:40px; text-align:center; font-size:14px; color:var(--ink);
+    letter-spacing:0.05em; line-height:2.2;
+  }
+  .signature-line b{font-weight:500;}
+
+  /* ---------- Calendar / date ---------- */
+  #date-sec{text-align:center;}
+  .cal-title{
+    font-family:var(--serif-en); font-size:24px; letter-spacing:0.05em;
+    margin-bottom:6px; color:var(--ink);
+  }
+  .cal-weekday{font-size:13px; color:var(--muted); margin-bottom:34px; letter-spacing:0.1em;}
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(7,1fr);
+    max-width:300px; margin:0 auto; row-gap:14px;
+  }
+  .cal-grid .dow{font-size:11px; color:var(--muted); padding-bottom:8px; letter-spacing:0.05em;}
+  .cal-grid .day{font-size:13px; color:var(--ink-soft); position:relative; height:30px; display:flex; align-items:center; justify-content:center;}
+  .cal-grid .day.blank{visibility:hidden;}
+  .cal-grid .day.sat, .cal-grid .day.sun{color:var(--muted);}
+  .cal-grid .day.mark{color:var(--white); font-weight:600;}
+  .mark-heart{
+    position:absolute; inset:0; z-index:0;
+  }
+  .mark-heart path{
+    fill:#c23b34;
+    transform-origin:15px 15px;
+    transform:scale(0);
+    transition:transform 0.5s cubic-bezier(.34,1.56,.64,1) 0.15s;
+  }
+  .in .mark-heart path{ transform:scale(1); }
+  .cal-grid .day.mark span{ color:#fff; font-weight:700; text-shadow:0 1px 2px rgba(0,0,0,0.15); }
+  .cal-grid .day.mark span{position:relative; z-index:1;}
+
+  .countdown{
+    margin-top:48px; display:flex; justify-content:center; gap:22px;
+  }
+  .countdown div{text-align:center;}
+  .countdown .num{
+    font-family:var(--serif-en); font-size:26px; color:var(--ink); display:block;
+  }
+  .countdown .lbl{font-size:11px; color:var(--muted); letter-spacing:0.1em;}
+
+  .together{margin-top:44px; display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .together .t-lbl{font-size:12px; color:var(--muted); letter-spacing:0.15em;}
+  .together .t-num{font-family:var(--serif-en); font-size:32px; color:var(--accent-deep); letter-spacing:0.04em;}
+
+  /* ---------- Gallery ---------- */
+  #gallery{padding-left:20px; padding-right:20px;}
+  .gal-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+  }
+  .gal-grid img{
+    width:100%; aspect-ratio:1/1; object-fit:cover; display:block; cursor:pointer;
+  }
+
+  .lightbox{
+    position:fixed; inset:0; z-index:150; background:rgba(20,20,20,0.92);
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .lightbox.show{ display:flex; }
+  .lightbox img{
+    max-width:100%; max-height:100%; object-fit:contain;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  }
+  .lightbox-close{
+    position:absolute; top:20px; right:20px; width:40px; height:40px;
+    border-radius:50%; border:none; background:rgba(255,255,255,0.12);
+    color:#fff; font-size:20px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+
+  /* ---------- Location ---------- */
+  .map-box{
+    width:100%; aspect-ratio:16/11; background:var(--paper-deep);
+    border:1px solid var(--line); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:var(--muted);
+    font-size:12px; letter-spacing:0.05em; gap:8px; margin-bottom:24px;
+  }
+  .map-box svg{width:26px; height:26px; opacity:0.55;}
+  .venue-name{text-align:center; font-family:var(--serif-kr); font-size:19px; font-weight:400; margin-bottom:8px;}
+  .venue-addr{text-align:center; font-size:13.5px; color:var(--ink-soft); margin-bottom:22px; line-height:1.7;}
+  .btn-row{display:flex; gap:10px; justify-content:center; margin-bottom:36px;}
+  .pill-btn{
+    border:1px solid var(--ink); background:transparent; color:var(--ink);
+    font-size:12.5px; letter-spacing:0.05em; padding:11px 20px; border-radius:999px;
+    text-decoration:none; display:inline-block; transition:background .3s,color .3s;
+  }
+  .pill-btn:hover{background:var(--ink); color:var(--paper);}
+  .transport{font-size:13px; color:var(--ink-soft); line-height:1.9;}
+  .transport dt{color:var(--accent-deep); font-weight:600; margin-top:14px; letter-spacing:0.03em;}
+  .transport dt:first-child{margin-top:0;}
+
+  /* ---------- Account accordion ---------- */
+  .acc-toggle{
+    width:100%; background:transparent; border:1px solid var(--ink);
+    padding:15px; font-size:13.5px; letter-spacing:0.08em; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .acc-toggle .plus{transition:transform 0.3s ease; font-size:15px;}
+  .acc-toggle.open .plus{transform:rotate(45deg);}
+  .acc-body{
+    max-height:none; overflow:visible;
+  }
+  .acc-inner{padding-top:22px;}
+  .acc-block{margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--line);}
+  .acc-block:last-child{border-bottom:none;}
+  .acc-subtoggle{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--ink);
+    padding:10px 2px; font-family:var(--sans); font-style:normal; font-weight:500; font-size:14px;
+    color:var(--accent-deep); letter-spacing:0.08em;
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:10px; margin-bottom:12px;
+  }
+  .acc-subtoggle:first-child{ margin-top:0; }
+  .acc-subtoggle .plus{ transition:transform 0.3s ease; font-size:14px; color:var(--muted); }
+  .acc-subtoggle.open .plus{ transform:rotate(45deg); }
+  .acc-subbody{ max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .acc-subbody.open{ max-height:1200px; }
+  .acc-group-title{
+    font-family:var(--serif-en); font-style:italic; font-size:13.5px;
+    color:var(--accent-deep); letter-spacing:0.03em; margin:0 0 10px;
+  }
+  .acc-group-title:not(:first-child){ margin-top:6px; }
+  .acc-block .side{font-size:11px; letter-spacing:0.15em; color:var(--muted); margin-bottom:6px;}
+  .acc-block .bank-row{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:6px 10px; font-size:12.5px; color:var(--ink-soft); line-height:1.5;
+  }
+  .acc-block .bank-row span{ overflow-wrap:anywhere; }
+  .copy-btn{
+    background:none; border:none; font-size:11.5px; color:var(--accent-deep);
+    text-decoration:underline; padding:4px;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-form{display:flex; flex-direction:column; gap:16px; max-width:340px; margin:0 auto;}
+  .rsvp-form label{font-size:12px; color:var(--muted); letter-spacing:0.05em; display:block; margin-bottom:6px;}
+  .rsvp-form input[type=text], .rsvp-form select, .rsvp-form textarea{
+    width:100%; border:none; border-bottom:1px solid var(--line); background:transparent;
+    padding:8px 2px; font-size:14px; color:var(--ink); font-family:inherit;
+  }
+  .rsvp-form textarea{resize:none; height:60px;}
+  .radio-row{display:flex; gap:20px; font-size:13.5px; color:var(--ink-soft);}
+  .radio-row label{display:flex; align-items:center; gap:6px; color:var(--ink-soft); font-size:13.5px;}
+  .rsvp-submit{
+    margin-top:8px; background:var(--ink); color:var(--paper); border:none;
+    padding:14px; font-size:13px; letter-spacing:0.15em;
+  }
+  .rsvp-thanks{display:none; text-align:center; font-size:13.5px; color:var(--accent-deep); padding-top:6px;}
+  .rsvp-thanks.show{display:block;}
+
+  .msg-list{ margin-top:32px; display:flex; flex-direction:column; gap:12px; max-width:340px; margin-left:auto; margin-right:auto; }
+  .msg-item{ padding:14px 16px; border:1px solid var(--line); background:var(--paper-deep); }
+  .msg-item .msg-name{ font-size:12px; color:var(--accent-deep); letter-spacing:0.05em; margin-bottom:6px; font-weight:600; }
+  .msg-item .msg-body{ font-size:13.5px; color:var(--ink-soft); line-height:1.65; white-space:pre-wrap; }
+  .msg-empty{ text-align:center; font-size:12.5px; color:var(--muted); padding:8px 0; }
+
+  /* ---------- Footer ---------- */
+  #footer{text-align:center; padding-bottom:70px;}
+  #footer .fmark{font-family:var(--serif-en); font-style:italic; font-size:15px; color:var(--muted); margin-bottom:16px;}
+  #footer p{font-family:var(--serif-kr); font-weight:300; font-size:14.5px; color:var(--ink-soft); line-height:1.9; margin-bottom:34px;}
+  .share-row{display:flex; justify-content:center; gap:12px;}
+  .share-row button{
+    border:1px solid var(--line); background:none; color:var(--ink-soft);
+    font-size:12px; padding:10px 18px; letter-spacing:0.05em;
+  }
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--paper); font-size:12.5px; letter-spacing:0.05em;
+    padding:11px 20px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity 0.3s ease, transform 0.3s ease; z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  .music-toggle{
+    position:fixed; top:18px; right:18px; z-index:60;
+    width:42px; height:42px; border-radius:50%; border:none;
+    background:rgba(38,41,44,0.85); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 16px rgba(0,0,0,0.22);
+    opacity:0; pointer-events:none; transform:scale(0.85);
+    transition:opacity 0.4s ease, transform 0.4s ease;
+  }
+  .music-toggle svg{ width:18px; height:18px; }
+  .music-toggle .icon-pause{ display:none; }
+  .music-toggle.is-playing .icon-play{ display:none; }
+  .music-toggle.is-playing .icon-pause{ display:block; }
+  .music-toggle.visible{ opacity:1; pointer-events:auto; transform:scale(1); }
+  .music-toggle.is-playing .icon-pause{ animation:noteBob 1.8s ease-in-out infinite; }
+  @keyframes noteBob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-2px); }
+  }
+
+  @media (max-width: 380px){
+    section{padding:50px 22px;}
+    #hero{padding-top:64px;}
+    #hero .headline{font-size:27px;}
+    #hero .kr-names{font-size:13.5px; letter-spacing:0.2em;}
+    .env-names{font-size:13px; letter-spacing:0.2em;}
+    .env-title{font-size:22px;}
+    .env-btn-wrap{width:118px; height:118px;}
+    .cal-title{font-size:20px;}
+    .countdown{gap:14px;}
+    .countdown .num{font-size:22px;}
+    .eyebrow{letter-spacing:0.26em;}
+    .venue-name{font-size:17px;}
+    .rsvp-form{max-width:100%;}
+    .btn-row{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body class="no-scroll">
+
+<div id="envelope">
+  <div class="env-inner">
+    <div class="env-mark"><span>&</span></div>
+    <div class="env-names">이창윤 · 한다솔</div>
+    <div class="env-title">감사합니다</div>
+    <div class="env-date">Just Married · 2026. 12. 06</div>
+    <div class="env-btn-wrap">
+      <button class="env-btn" id="openBtn">
+        <span class="btn-eyebrow">Thank you</span>
+        <span class="btn-main">감사 인사<br>보기</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="frame">
+
+  <section id="hero">
+    <div class="kr-names">신랑 이창윤 · 신부 한다솔</div>
+    <div class="headline">따뜻한 축복 속에<br>부부가 되었습니다</div>
+    <div class="en-names">Changyun &amp; Dasol</div>
+    <div class="sub-date">2026. 12. 06 · Just Married</div>
+    <div class="photo-box reveal" onclick="openLightbox('hero.jpg')"><img src="hero.jpg" alt="신랑 신부 사진"></div>
+  </section>
+
+  <section id="message">
+    <div class="eyebrow reveal">Thank you</div>
+    <p class="reveal">바쁘신 와중에도 귀한 걸음 해주시고</p>
+    <p class="reveal">따뜻한 마음으로 축복해 주셔서</p>
+    <p class="reveal">진심으로 감사드립니다.</p>
+    <p class="reveal" style="margin-top:22px;">직접 찾아뵙고 인사드려야 마땅하나</p>
+    <p class="reveal">지면으로나마 감사의 마음을 전합니다.</p>
+    <p class="reveal" style="margin-top:22px;">보내주신 사랑과 응원 잊지 않고</p>
+    <p class="reveal">서로 아끼며 예쁘게 잘 살겠습니다.</p>
+    <div class="signature-line reveal">
+      <b>창윤</b> · <b>다솔</b> 올림
+    </div>
+  </section>
+
+  <section id="date-sec">
+    <div class="eyebrow reveal">Our Day</div>
+    <div class="cal-title reveal">December, 2026</div>
+    <div class="cal-weekday reveal">2026년 12월 6일, 저희 결혼했습니다</div>
+    <div class="cal-grid reveal">
+      <div class="dow">일</div><div class="dow">월</div><div class="dow">화</div><div class="dow">수</div><div class="dow">목</div><div class="dow">금</div><div class="dow">토</div>
+      <div class="day blank"></div><div class="day blank"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day sat">5</div>
+      <div class="day mark sun">
+        <svg class="mark-heart" viewBox="0 0 30 30"><path d="M15 25.5C15 25.5 4 18.5 4 10.8C4 6.6 7.4 3.5 11.2 3.5C13 3.5 14.6 4.4 15 5.8C15.4 4.4 17 3.5 18.8 3.5C22.6 3.5 26 6.6 26 10.8C26 18.5 15 25.5 15 25.5Z"/></svg>
+        <span>6</span>
+      </div>
+      <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day sat">12</div>
+      <div class="day sun">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day sat">19</div>
+      <div class="day sun">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day sat">26</div>
+      <div class="day sun">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div>
+    </div>
+    <div class="together reveal">
+      <span class="t-lbl">함께한 지</span>
+      <span class="t-num" id="togetherDays">D+1</span>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="eyebrow reveal">Gallery</div>
+    <div class="gal-grid reveal">
+      <img src="gallery-1.jpg" style="object-position:50% 45%;" onclick="openLightbox('gallery-1.jpg')" alt="">
+      <img src="gallery-2.jpg" style="object-position:50% 40%;" onclick="openLightbox('gallery-2.jpg')" alt="">
+      <img src="gallery-3.jpg" style="object-position:42% 50%;" onclick="openLightbox('gallery-3.jpg')" alt="">
+      <img src="gallery-4.jpg" style="object-position:50% 25%;" onclick="openLightbox('gallery-4.jpg')" alt="">
+      <img src="gallery-5.jpg" style="object-position:50% 38%;" onclick="openLightbox('gallery-5.jpg')" alt="">
+      <img src="gallery-6.jpg" style="object-position:50% 20%;" onclick="openLightbox('gallery-6.jpg')" alt="">
+    </div>
+  </section>
+
+  <section id="message-section">
+    <div class="eyebrow reveal">Message</div>
+    <p style="text-align:center; font-size:13px; color:var(--ink-soft); margin-bottom:24px;" class="reveal">따뜻한 한마디를 남겨주시면<br>두 사람에게 조용히 전달됩니다.</p>
+    <form class="rsvp-form reveal" id="msgForm">
+      <div>
+        <label>성함</label>
+        <input type="text" id="msgName" required placeholder="홍길동">
+      </div>
+      <div>
+        <label>축하 메시지</label>
+        <textarea id="msgBody" required placeholder="축하 메시지를 남겨주세요" style="height:90px;"></textarea>
+      </div>
+      <button type="submit" class="rsvp-submit">메시지 남기기</button>
+      <div class="rsvp-thanks" id="msgThanks">따뜻한 마음 감사합니다 🤍</div>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.13.0/firebase-app-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.13.0/firebase-firestore-compat.js"></script>
+
+  <section id="footer">
+    <div class="fmark reveal">Thank you</div>
+    <p class="reveal">함께해 주신 모든 분들 덕분에<br>행복하게 새 출발 했습니다.<br>늘 건강하시고 행복하세요.</p>
+    <div class="share-row reveal">
+      <button id="shareCopy">링크 복사</button>
+    </div>
+    <a href="messages.html" style="display:block; text-align:center; margin-top:28px; font-size:11px; color:var(--muted); letter-spacing:0.05em; text-decoration:none;">메시지 확인</a>
+  </section>
+
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<button class="music-toggle" id="musicToggle" aria-label="배경음악 재생">
+  <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="0.5"/><rect x="14" y="5" width="4" height="14" rx="0.5"/></svg>
+</button>
+
+<div class="toast" id="toast"></div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+  // 봉투 열기
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicToggle');
+
+  document.getElementById('openBtn').addEventListener('click', function(){
+    document.getElementById('envelope').classList.add('opened');
+    document.body.classList.remove('no-scroll');
+    musicBtn.classList.add('visible');
+    bgm.play().then(function(){
+      setMusicIcon(true);
+    }).catch(function(){
+      // 일부 브라우저에서 자동재생이 막히면 토글 버튼으로 재생 가능
+      setMusicIcon(false);
+    });
+  });
+
+  function setMusicIcon(playing){
+    musicBtn.classList.toggle('is-playing', playing);
+    musicBtn.setAttribute('aria-label', playing ? '배경음악 정지' : '배경음악 재생');
+  }
+
+  musicBtn.addEventListener('click', function(){
+    if (bgm.paused){
+      bgm.play();
+      setMusicIcon(true);
+    } else {
+      bgm.pause();
+      setMusicIcon(false);
+    }
+  });
+
+  // 스크롤 reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.2});
+  revealEls.forEach(el=>io.observe(el));
+
+  // 함께한 날 (2026-12-06 = D+1)
+  (function(){
+    const start = new Date('2026-12-06T00:00:00+09:00').getTime();
+    const days = Math.floor((Date.now() - start)/86400000) + 1;
+    document.getElementById('togetherDays').textContent = 'D+' + Math.max(days,1);
+  })();
+
+  // 토스트
+  function openLightbox(src){
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closeLightbox(e){
+    if (e) e.stopPropagation();
+    document.getElementById('lightbox').classList.remove('show');
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+
+  async function copyText(text, msg){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast(msg || '복사되었습니다');
+    }catch(e){
+      showToast('복사에 실패했어요');
+    }
+  }
+
+  document.getElementById('shareCopy').addEventListener('click', ()=>copyText(window.location.href, '링크가 복사되었습니다'));
+  // 축하 메시지 방명록 (Firebase Firestore)
+  // 1) firebase.google.com 에서 무료 프로젝트 생성
+  // 2) Firestore Database 만들기 (프로덕션 모드)
+  // 3) 프로젝트 설정 > 내 앱 > 웹 앱 추가 후 아래 설정값 붙여넣기
+  // 4) Firestore 규칙에서 messages 컬렉션에 공개 읽기/쓰기(수정·삭제는 막기) 허용 필요
+  const firebaseConfig = {
+    apiKey: "AIzaSyDqg2U5yWWzrrm-twr9VHZoXK0a58Dk87A",
+    authDomain: "wedding-invite-224ca.firebaseapp.com",
+    projectId: "wedding-invite-224ca",
+    storageBucket: "wedding-invite-224ca.firebasestorage.app",
+    messagingSenderId: "1015652338251",
+    appId: "1:1015652338251:web:5a844f1bd49d31db2b9bce"
+  };
+
+  const msgForm = document.getElementById('msgForm');
+  let db = null;
+
+  if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('YOUR_')){
+    try{
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }catch(e){ console.error(e); }
+  }
+
+  msgForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('msgName').value.trim();
+    const body = document.getElementById('msgBody').value.trim();
+    if (!name || !body) return;
+    if (!db){
+      showToast('Firebase 설정이 필요합니다');
+      return;
+    }
+    db.collection('messages').add({
+      name: name,
+      message: body,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){
+      msgForm.reset();
+      document.getElementById('msgThanks').classList.add('show');
+    }).catch(function(){
+      showToast('전송에 실패했습니다');
+    });
+  });
+</script>
+
+</body>
+</html>
